@@ -4,6 +4,7 @@ import React, { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail } from 'lucide-react';
+import { GoogleLogin, GoogleOAuthProvider, type CredentialResponse } from '@react-oauth/google';
 import AuthThemeShell from '@/components/shared/AuthThemeShell';
 import apiClient from '@/lib/api';
 import {
@@ -17,6 +18,7 @@ import {
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '';
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -72,6 +74,51 @@ function LoginForm() {
       window.setTimeout(() => router.push(getDefaultRouteForRole(assignedRole)), 450);
     } catch (requestError: any) {
       setError(requestError.response?.data?.message || 'Sign in failed. Check your details and try again.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function completeAuthSession(authData: any) {
+    const token = authData.accessToken as string;
+    setStoredToken(token);
+    let userPayload = { ...authData };
+
+    try {
+      const profileResponse = await apiClient.get('/api/v1/auth/me', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (profileResponse.data?.success && profileResponse.data?.data) {
+        userPayload = { ...userPayload, ...profileResponse.data.data };
+      }
+    } catch {
+      // The successful login response still carries the assigned roles.
+    }
+
+    setStoredUser(userPayload);
+    const assignedRole = resolveHighestRole(userPayload.roles || authData.roles || []);
+    setActiveRole(assignedRole);
+    setSuccess('Signed in. Opening your workspace…');
+    window.setTimeout(() => router.push(getDefaultRouteForRole(assignedRole)), 450);
+  }
+
+  async function handleGoogleSuccess(credentialResponse: CredentialResponse) {
+    const idToken = credentialResponse.credential;
+    if (!idToken) {
+      setError('Google sign-in did not return a credential. Please try again.');
+      return;
+    }
+    setError(null);
+    setLoading(true);
+    try {
+      const response = await apiClient.post('/api/v1/auth/google', { idToken });
+      if (!response.data?.success || !response.data?.data?.accessToken) {
+        setError('Google sign-in failed. Please try again.');
+        return;
+      }
+      await completeAuthSession(response.data.data);
+    } catch (requestError: any) {
+      setError(requestError.response?.data?.message || 'Google sign-in failed. Please check your account and try again.');
     } finally {
       setLoading(false);
     }
@@ -175,6 +222,27 @@ function LoginForm() {
               {!loading && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
             </button>
           </form>
+
+          {googleClientId && (
+            <div className="mt-5 flex flex-col gap-3">
+              <div className="relative flex items-center justify-center">
+                <div className="w-full border-t border-slate-200 dark:border-slate-700" />
+                <span className="bg-white px-3 text-xs text-slate-400 dark:bg-slate-900">or</span>
+                <div className="w-full border-t border-slate-200 dark:border-slate-700" />
+              </div>
+              <div className="flex justify-center">
+                <GoogleOAuthProvider clientId={googleClientId}>
+                  <GoogleLogin
+                    onSuccess={handleGoogleSuccess}
+                    onError={() => setError('Google sign-in was cancelled or failed.')}
+                    text="continue_with"
+                    shape="rectangular"
+                    width="340"
+                  />
+                </GoogleOAuthProvider>
+              </div>
+            </div>
+          )}
 
           <p className="auth-footer text-center text-sm">
             New student? <Link href="/register" className="auth-link font-semibold">Create an account</Link>

@@ -3,6 +3,7 @@ package in.college.erp.modules.auth.controller;
 import in.college.erp.common.exception.TokenRefreshException;
 import in.college.erp.common.response.ApiResponse;
 import in.college.erp.modules.auth.dto.request.ForgotPasswordRequest;
+import in.college.erp.modules.auth.dto.request.GoogleLoginRequest;
 import in.college.erp.modules.auth.dto.request.LoginRequest;
 import in.college.erp.modules.auth.dto.request.RefreshTokenRequest;
 import in.college.erp.modules.auth.dto.request.RegisterRequest;
@@ -60,6 +61,21 @@ public class AuthController {
                 .header(HttpHeaders.SET_COOKIE, cookie.toString())
                 .header(HttpHeaders.SET_COOKIE, sessionCookie.toString())
                 .body(ApiResponse.ok(response, "Login successful"));
+    }
+
+    @PostMapping("/google")
+    @Operation(summary = "Google OAuth Sign-In", description = "Verify a Google Identity Services ID token and issue JWT access & refresh tokens for an existing active user.")
+    public ResponseEntity<ApiResponse<AuthResponse>> googleLogin(
+            @Valid @RequestBody GoogleLoginRequest request,
+            HttpServletRequest servletRequest
+    ) {
+        AuthResponse response = authService.googleLogin(request, servletRequest);
+        ResponseCookie cookie = buildRefreshTokenCookie(response.getRefreshToken(), REFRESH_TOKEN_COOKIE_MAX_AGE_SECONDS, servletRequest.isSecure());
+        ResponseCookie sessionCookie = buildSessionIndicatorCookie("1", REFRESH_TOKEN_COOKIE_MAX_AGE_SECONDS, servletRequest.isSecure());
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, cookie.toString())
+                .header(HttpHeaders.SET_COOKIE, sessionCookie.toString())
+                .body(ApiResponse.ok(response, "Google sign-in successful"));
     }
 
     @PostMapping("/refresh")

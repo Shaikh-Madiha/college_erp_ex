@@ -91,6 +91,88 @@ public class PasswordResetEmailService {
         }
     }
 
+    public void sendWelcomeEmail(User user, String enrolmentNo) {
+        String baseUrl = frontendUrl.replaceAll("/+$", "");
+        String loginLink = baseUrl + "/login";
+        JavaMailSender mailSender = mailSenderProvider.getIfAvailable();
+
+        if (!mailEnabled || mailSender == null || !StringUtils.hasText(mailHost)) {
+            if (!environment.acceptsProfiles(Profiles.of("prod"))) {
+                log.info("SMTP email is disabled (set MAIL_ENABLED=true and MAIL_HOST to send email). "
+                                + "Welcome email skipped for user {} ({})",
+                        user.getUsername(), user.getEmail());
+            } else {
+                log.warn("Welcome email could not be sent for user {} because SMTP is not configured "
+                        + "(set MAIL_ENABLED=true and MAIL_HOST).", user.getUsername());
+            }
+            return;
+        }
+
+        String displayName = StringUtils.hasText(user.getFirstName())
+                ? user.getFirstName().trim()
+                : user.getUsername();
+
+        String safeEnrolment = StringUtils.hasText(enrolmentNo) ? enrolmentNo.trim() : "Assigned";
+        String plainText = """
+                Hello %s,
+
+                Welcome to CodeX College ERP! Your student account has been created successfully.
+
+                Username: %s
+                Enrolment Number: %s
+
+                Sign in to access your dashboard, attendance, syllabus, assignments, and results:
+                %s
+
+                Regards,
+                CodeX College ERP
+                """.formatted(displayName, user.getUsername(), safeEnrolment, loginLink);
+
+        String html = """
+                <!DOCTYPE html>
+                <html lang="en">
+                <body style="margin:0;padding:24px;background-color:#F4F7FC;font-family:'Segoe UI',Arial,sans-serif;color:#0F172A;">
+                  <div style="max-width:520px;margin:0 auto;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:32px;">
+                    <h2 style="margin:0 0 12px;font-size:20px;color:#0F172A;">Welcome to CodeX College ERP!</h2>
+                    <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#334155;">
+                      Hello %s, your student account has been created successfully.
+                    </p>
+                    <div style="padding:14px 16px;border-radius:8px;background:#F1F5F9;border:1px solid #CBD5E1;font-size:13px;line-height:1.7;color:#0F172A;">
+                      <div><strong>Username:</strong> %s</div>
+                      <div><strong>Enrolment Number:</strong> %s</div>
+                    </div>
+                    <p style="margin:24px 0;">
+                      <a href="%s" style="display:inline-block;padding:12px 24px;border-radius:8px;background:#1D4ED8;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none;">
+                        Sign in to your account
+                      </a>
+                    </p>
+                    <p style="margin:0;font-size:12px;line-height:1.6;color:#64748B;">
+                      You can now view your attendance, syllabus, assignments, exam schedule, and results from your student dashboard.
+                    </p>
+                  </div>
+                </body>
+                </html>
+                """.formatted(
+                HtmlUtils.htmlEscape(displayName),
+                HtmlUtils.htmlEscape(user.getUsername()),
+                HtmlUtils.htmlEscape(safeEnrolment),
+                HtmlUtils.htmlEscape(loginLink)
+        );
+
+        try {
+            MimeMessage message = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, true, StandardCharsets.UTF_8.name());
+            helper.setFrom(fromAddress);
+            helper.setTo(user.getEmail());
+            helper.setSubject("Welcome to CodeX College ERP!");
+            helper.setText(plainText, html);
+            mailSender.send(message);
+            log.info("Welcome email sent to student {}", user.getUsername());
+        } catch (Exception ex) {
+            log.error("Failed to send welcome email for student {}: {}", user.getUsername(), ex.getMessage());
+        }
+    }
+
     private String buildHtmlEmail(String safeName, String safeLink, String safeToken) {
         return """
                 <!DOCTYPE html>
