@@ -1815,7 +1815,7 @@ html[data-theme] .erp-app-shell .erp-workspace h1 {
   margin-bottom: 16px;
   color: var(--erp-ui-ink) !important;
   font-family: Anton, Impact, sans-serif !important;
-  font-size: clamp(44px, 5vw, 64px);
+  font-size: clamp(64px, 5vw, 96px);
   font-weight: 400;
   letter-spacing: 0;
   line-height: 0.95;
@@ -1844,11 +1844,23 @@ html[data-theme] .erp-app-shell .erp-workspace p {
   color: inherit;
 }
 
-html[data-theme] .erp-app-shell .erp-workspace svg[aria-hidden="true"] {
+html[data-theme] .erp-app-shell .erp-workspace label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--erp-ui-ink);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace small {
+  font-size: 16px;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace svg {
   display: none !important;
 }
 
-html[data-theme] .erp-app-shell .erp-workspace :is(a, button) svg[aria-hidden="true"] {
+html[data-theme] .erp-app-shell .erp-workspace :is(a, button) svg {
   display: inline-block !important;
 }
 
@@ -1868,8 +1880,36 @@ html[data-theme] .erp-app-shell .erp-workspace :is(button, a) {
   transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
 
-html[data-theme] .erp-app-shell .erp-workspace button {
+html[data-theme] .erp-app-shell button {
   font-family: Inter, Arial, sans-serif;
+  border-radius: 30px !important;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+html[data-theme] .erp-app-shell button:not([class*="p-"]):not([class*="w-full"]) {
+  min-height: 56px;
+  border: 1px solid #8D8D8F;
+  padding: 0 24px;
+  background-color: transparent;
+  color: var(--erp-ui-ink);
+  font-size: 16px;
+}
+
+html[data-theme] .erp-app-shell button[class*="p-"] {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+html[data-theme] .erp-app-shell button[class*="w-full"] {
+  min-height: 44px;
+  border: 0;
+  padding: 8px 12px;
+}
+
+html[data-theme] .erp-app-shell button:focus-visible {
+  outline: 2px solid var(--erp-ui-ink) !important;
+  outline-offset: 3px !important;
+  box-shadow: none !important;
 }
 
 html[data-theme] .erp-app-shell .erp-workspace :is(
@@ -2267,11 +2307,26 @@ html[data-theme] .erp-app-shell .erp-data-table .overflow-x-auto {
   overflow-x: hidden !important;
 }
 
+html[data-theme] .erp-app-shell .erp-workspace .overflow-x-auto {
+  overflow-x: hidden !important;
+}
+
 html[data-theme] .erp-app-shell .erp-data-table table {
   width: 100%;
   min-width: 100% !important;
   table-layout: fixed;
   color: var(--erp-ui-ink) !important;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace table {
+  width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace table :is(th, td) {
+  overflow-wrap: anywhere;
+  white-space: normal !important;
 }
 
 html[data-theme] .erp-app-shell .erp-data-table :is(th, td) {
@@ -2280,6 +2335,10 @@ html[data-theme] .erp-app-shell .erp-data-table :is(th, td) {
   padding: 16px 12px !important;
   color: var(--erp-ui-ink) !important;
   font-size: 16px !important;
+}
+
+html[data-theme] .erp-app-shell .erp-data-table td.whitespace-nowrap {
+  white-space: normal !important;
 }
 
 html[data-theme] .erp-app-shell .erp-data-table th {
@@ -2536,6 +2595,10 @@ html[data-theme] .auth-verify [class*="border-slate-"] {
 @media (max-width: 760px) {
   html[data-theme] .erp-sidebar {
     width: min(84vw, 320px);
+  }
+
+  html[data-theme] .erp-app-shell .erp-workspace h1 {
+    font-size: 44px;
   }
 
   html[data-theme] .erp-app-shell .erp-topbar {
