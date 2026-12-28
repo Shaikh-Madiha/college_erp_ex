@@ -3,7 +3,6 @@
 import React, { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail } from 'lucide-react';
 import AuthThemeShell from '@/components/shared/AuthThemeShell';
 import apiClient from '@/lib/api';
 import {
@@ -78,63 +77,49 @@ function LoginForm() {
   }
 
   return (
-    <main className="auth-modern min-h-screen flex items-center justify-center px-4 pt-16 pb-8 sm:py-10">
-      <div className="auth-stack w-full max-w-[400px]">
-        <header className="auth-brand mb-7 flex items-center justify-center gap-3">
-          <div
-            className="auth-logo flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[15px] font-extrabold tracking-tight text-white"
-            aria-hidden="true"
-          >
-            CX
-          </div>
-          <span className="text-xl font-bold tracking-tight">CodeX College ERP</span>
-        </header>
+    <main className="auth-modern auth-editorial auth-login-page">
+      <aside className="auth-login-art" aria-label="Campus life">
+        <h1>YOUR CAMPUS.<br />ONE LOGIN.</h1>
+      </aside>
 
-        <section className="auth-panel" aria-labelledby="login-heading">
-          <div>
-            <h1 id="login-heading">Sign in</h1>
-            <p className="auth-subtitle mt-1.5 text-sm leading-6">We open the right workspace for your role.</p>
+      <section className="auth-login-content" aria-labelledby="login-heading">
+        <div className="auth-login-form-wrap">
+          <header className="auth-brand">
+            <span className="auth-wordmark" aria-label="CodeX">CX</span>
+          </header>
+          <div className="auth-login-intro">
+            <h2 id="login-heading">Sign in</h2>
           </div>
 
           {success && (
-            <div role="status" className="auth-success rounded-lg px-3.5 py-3 text-sm leading-5">
+            <div role="status" className="auth-success">
               {success}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+          <form onSubmit={handleSubmit} className="auth-form">
             <div className="auth-field">
               <label htmlFor="login-identifier" className="auth-label">Email or username</label>
-              <div className="relative">
-                <Mail
-                  className="auth-field-icon pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2"
-                  aria-hidden="true"
-                />
-                <input
-                  id="login-identifier"
-                  className="auth-input auth-input-leading w-full"
-                  type="text"
-                  autoComplete="username"
-                  placeholder="Email or username"
-                  value={identifier}
-                  onChange={(event) => setIdentifier(event.target.value)}
-                  aria-invalid={Boolean(error)}
-                  aria-describedby={error ? 'login-error' : undefined}
-                  required
-                />
-              </div>
+              <input
+                id="login-identifier"
+                className="auth-input"
+                type="text"
+                autoComplete="username"
+                placeholder="Email or username"
+                value={identifier}
+                onChange={(event) => setIdentifier(event.target.value)}
+                aria-invalid={Boolean(error)}
+                aria-describedby={error ? 'login-error' : undefined}
+                required
+              />
             </div>
 
             <div className="auth-field">
               <label htmlFor="login-password" className="auth-label">Password</label>
-              <div className="relative">
-                <LockKeyhole
-                  className="auth-field-icon pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2"
-                  aria-hidden="true"
-                />
+              <div className="auth-password-field">
                 <input
                   id="login-password"
-                  className="auth-input auth-input-leading auth-input-trailing w-full"
+                  className="auth-input auth-input-trailing"
                   type={showPassword ? 'text' : 'password'}
                   autoComplete="current-password"
                   placeholder="Password"
@@ -146,49 +131,48 @@ function LoginForm() {
                 />
                 <button
                   type="button"
-                  className="auth-password-toggle absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md"
+                  className="auth-password-toggle"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   aria-pressed={showPassword}
                   onClick={() => setShowPassword((visible) => !visible)}
                 >
-                  {showPassword ? <EyeOff className="h-[18px] w-[18px]" aria-hidden="true" /> : <Eye className="h-[18px] w-[18px]" aria-hidden="true" />}
+                  {showPassword ? 'Hide' : 'Show'}
                 </button>
               </div>
               {error && (
-                <p id="login-error" role="alert" className="auth-error mt-2 text-xs leading-5">
+                <p id="login-error" role="alert" className="auth-error">
                   {error}
                 </p>
               )}
             </div>
 
-            <div className="flex justify-end -mt-1">
-              <Link href="/forgot-password" className="auth-link text-sm font-medium">Forgot password?</Link>
+            <div className="auth-forgot-link">
+              <Link href="/forgot-password" className="auth-link">Forgot password?</Link>
             </div>
 
             <button
-              className="auth-primary-button flex w-full items-center justify-center gap-2"
+              className="auth-primary-button"
               type="submit"
               disabled={loading || !!success}
             >
               {loading && <span className="auth-spinner" aria-hidden="true" />}
-              <span>{loading ? 'Signing in…' : 'Sign in'}</span>
-              {!loading && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
+              <span>{loading ? 'Signing in…' : 'Sign In'}</span>
             </button>
           </form>
 
-          <p className="auth-footer text-center text-sm">
-            New student? <Link href="/register" className="auth-link font-semibold">Create an account</Link>
+          <p className="auth-footer">
+            New student? <Link href="/register" className="auth-link">Join now</Link>
           </p>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
   );
 }
 
 export default function LoginPage() {
   return (
-    <AuthThemeShell>
-      <Suspense fallback={<main className="auth-modern min-h-screen flex items-center justify-center px-4 text-sm">Loading sign in…</main>}>
+    <AuthThemeShell showToggle={false}>
+      <Suspense fallback={<main className="auth-modern auth-editorial auth-login-loading">Loading sign in…</main>}>
         <LoginForm />
       </Suspense>
     </AuthThemeShell>
