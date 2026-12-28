@@ -15,6 +15,7 @@ import in.college.erp.modules.academic.repository.ProgramRepository;
 import in.college.erp.modules.academic.repository.SectionRepository;
 import in.college.erp.modules.academic.repository.SemesterRepository;
 import in.college.erp.modules.auth.dto.request.ForgotPasswordRequest;
+import in.college.erp.modules.auth.dto.request.GoogleLoginRequest;
 import in.college.erp.modules.auth.dto.request.LoginRequest;
 import in.college.erp.modules.auth.dto.request.RefreshTokenRequest;
 import in.college.erp.modules.auth.dto.request.RegisterRequest;
@@ -50,11 +51,14 @@ import in.college.erp.modules.student.repository.StudentRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestTemplate;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -69,6 +73,7 @@ import java.util.Date;
 import java.util.HexFormat;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -104,6 +109,9 @@ public class AuthServiceImpl implements AuthService {
     private final JwtService jwtService;
     private final TokenBlacklistService tokenBlacklistService;
     private final PasswordResetEmailService passwordResetEmailService;
+
+    @Value("${google.client-id:}")
+    private String googleClientId;
 
     @Override
     @Transactional
@@ -164,6 +172,83 @@ public class AuthServiceImpl implements AuthService {
         recordLoginAttempt(user, identifier, ipAddress, userAgent, "SUCCESS");
 
         // Generate tokens
+        CustomUserDetails userDetails = CustomUserDetails.build(user);
+        String accessToken = jwtService.generateAccessToken(userDetails);
+        String refreshTokenStr = UUID.randomUUID().toString();
+
+        RefreshToken refreshToken = RefreshToken.builder()
+                .user(user)
+                .tokenHash(sha256Hex(refreshTokenStr))
+                .expiresAt(Instant.now().plus(REFRESH_TOKEN_DURATION_DAYS, ChronoUnit.DAYS))
+                .isRevoked(false)
+                .ipAddress(ipAddress)
+                .deviceInfo(userAgent)
+                .build();
+        refreshTokenRepository.save(refreshToken);
+
+        return buildAuthResponse(user, accessToken, refreshTokenStr);
+    }
+
+    @Override
+    @Transactional
+    @SuppressWarnings("unchecked")
+    public AuthResponse googleLogin(GoogleLoginRequest request, HttpServletRequest servletRequest) {
+        String ipAddress = extractClientIp(servletRequest);
+        String userAgent = servletRequest != null ? servletRequest.getHeader("User-Agent") : "Unknown";
+
+        if (!StringUtils.hasText(googleClientId)) {
+            throw new IllegalStateException("Google sign-in is not configured on the server.");
+        }
+
+        Map<String, Object> tokenInfo;
+        try {
+            RestTemplate restTemplate = new RestTemplate();
+            tokenInfo = restTemplate.getForObject(
+                    "https://oauth2.googleapis.com/tokeninfo?id_token={idToken}",
+                    Map.class,
+                    request.getIdToken().trim()
+            );
+        } catch (RestClientException ex) {
+            recordLoginAttempt(null, "google_oauth", ipAddress, userAgent, "FAILED_GOOGLE_INVALID_TOKEN");
+            throw new BadCredentialsException("Google sign-in token is invalid or expired.");
+        }
+
+        if (tokenInfo == null) {
+            throw new BadCredentialsException("Unable to verify Google sign-in token.");
+        }
+
+        String audience = String.valueOf(tokenInfo.getOrDefault("aud", ""));
+        String email = String.valueOf(tokenInfo.getOrDefault("email", "")).trim().toLowerCase();
+        boolean emailVerified = "true".equalsIgnoreCase(String.valueOf(tokenInfo.getOrDefault("email_verified", "false")));
+
+        if (!googleClientId.trim().equals(audience)) {
+            recordLoginAttempt(null, email.isEmpty() ? "google_oauth" : email, ipAddress, userAgent, "FAILED_GOOGLE_AUD_MISMATCH");
+            throw new BadCredentialsException("Google sign-in token does not match this application.");
+        }
+
+        if (!StringUtils.hasText(email) || !emailVerified) {
+            recordLoginAttempt(null, email.isEmpty() ? "google_oauth" : email, ipAddress, userAgent, "FAILED_GOOGLE_UNVERIFIED_EMAIL");
+            throw new BadCredentialsException("Your Google account email must be verified to sign in.");
+        }
+
+        Optional<User> userOpt = userRepository.findByUsernameOrEmailWithRolesAndPermissions(email);
+        if (userOpt.isEmpty()) {
+            recordLoginAttempt(null, email, ipAddress, userAgent, "FAILED_GOOGLE_USER_NOT_FOUND");
+            throw new BadCredentialsException("No College ERP account is linked to " + email + ". Students can register first; staff should contact an administrator.");
+        }
+
+        User user = userOpt.get();
+        if (!"ACTIVE".equalsIgnoreCase(user.getStatus())) {
+            recordLoginAttempt(user, email, ipAddress, userAgent, "FAILED_INACTIVE_ACCOUNT");
+            throw new BadCredentialsException("Account is not active. Status: " + user.getStatus());
+        }
+
+        user.setFailedLoginAttempts(0);
+        user.setLockedUntil(null);
+        userRepository.save(user);
+
+        recordLoginAttempt(user, email, ipAddress, userAgent, "SUCCESS_GOOGLE");
+
         CustomUserDetails userDetails = CustomUserDetails.build(user);
         String accessToken = jwtService.generateAccessToken(userDetails);
         String refreshTokenStr = UUID.randomUUID().toString();
@@ -427,6 +512,7 @@ public class AuthServiceImpl implements AuthService {
                     .build();
             student.setTenantId(tenantId);
             studentRepository.save(student);
+            passwordResetEmailService.sendWelcomeEmail(savedUser, enrNo);
         } else if ("ROLE_ADMIN".equals(roleName) && dept != null) {
             AdminDepartment adminDept = AdminDepartment.builder()
                     .user(savedUser)
