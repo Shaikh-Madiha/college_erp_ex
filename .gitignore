@@ -1,0 +1,29 @@
+﻿# Dependencies & builds
+node_modules/
+.next/
+out/
+dist/
+build/
+target/
+.maven-user/
+.vercel/
+
+# Environment & secrets
+.env
+.env.local
+.env*.local
+*.pem
+*.key
+*.p12
+*.jks
+
+# Logs & temp
+*.log
+backend-error.txt
+*.tsbuildinfo
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

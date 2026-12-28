@@ -1,0 +1,92 @@
+# ==============================================================================
+# All-in-One College ERP - Local Developer Auxiliary Compose
+# Runs the local backing services (PostgreSQL 16, Redis 7, MinIO, and Flyway migrations)
+# Allows developers to run Spring Boot and Next.js natively on host with hot-reload!
+# ==============================================================================
+
+networks:
+  erp-dev-network:
+    driver: bridge
+
+volumes:
+  postgres_dev_data:
+  redis_dev_data:
+  minio_dev_data:
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: erp-postgres-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: college_erp
+      POSTGRES_USER: erp_user
+      POSTGRES_PASSWORD: erp_password_change_me
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    networks:
+      - erp-dev-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U erp_user -d college_erp"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  flyway:
+    image: flyway/flyway:${FLYWAY_VERSION:-10-alpine}
+    container_name: erp-flyway-dev
+    command: ["migrate"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      FLYWAY_URL: jdbc:postgresql://postgres:5432/college_erp
+      FLYWAY_USER: erp_user
+      FLYWAY_PASSWORD: erp_password_change_me
+      FLYWAY_BASELINE_ON_MIGRATE: "true"
+      FLYWAY_LOCATIONS: filesystem:/flyway/sql
+    volumes:
+      - ../college-erp-backend/src/main/resources/db/migration:/flyway/sql:ro
+    networks:
+      - erp-dev-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: erp-redis-dev
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_dev_data:/data
+    ports:
+      - "127.0.0.1:6379:6379"
+    networks:
+      - erp-dev-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  minio:
+    image: alpine/minio:latest-release
+    container_name: erp-minio-dev
+    restart: unless-stopped
+    user: "100:101"
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: minio_admin
+      MINIO_ROOT_PASSWORD: minio_password_change_me
+    volumes:
+      - minio_dev_data:/data
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    networks:
+      - erp-dev-network
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:9000/minio/health/live || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 5

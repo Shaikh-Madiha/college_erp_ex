@@ -1,0 +1,116 @@
+name: College ERP CI
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master, develop]
+
+jobs:
+  backend:
+    name: Backend Build, Migrations & Tests
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: college_erp
+          POSTGRES_USER: erp_user
+          POSTGRES_PASSWORD: erp_ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U erp_user -d college_erp"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Run Maven compile, Flyway migrations & test suite
+        working-directory: college-erp-backend
+        env:
+          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/college_erp
+          SPRING_DATASOURCE_USERNAME: erp_user
+          SPRING_DATASOURCE_PASSWORD: erp_ci_password
+          SPRING_DATA_REDIS_HOST: localhost
+          SPRING_DATA_REDIS_PORT: 6379
+          SPRING_FLYWAY_ENABLED: 'true'
+          JWT_SECRET: CollegeErpCiSecretKeyMustBeAtLeast32CharactersLongForHs256
+        run: chmod +x mvnw && ./mvnw -B verify
+
+  frontend:
+    name: Frontend Typecheck, Lint & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: college-erp-frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: college-erp-frontend
+        run: npm ci
+
+      - name: TypeScript typecheck
+        working-directory: college-erp-frontend
+        run: npx tsc --noEmit
+
+      - name: ESLint check
+        working-directory: college-erp-frontend
+        run: npm run lint
+
+      - name: Production build
+        working-directory: college-erp-frontend
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8080/api/v1
+        run: npm run build
+
+  infra:
+    name: Infrastructure Compose Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Compose files & single Flyway migration stream
+        working-directory: college-erp-infra
+        env:
+          POSTGRES_PASSWORD: ci_postgres_password
+          REDIS_PASSWORD: ci_redis_password
+          MINIO_ROOT_USER: ci_minio_user
+          MINIO_ROOT_PASSWORD: ci_minio_password
+          JWT_SECRET: CollegeErpCiSecretKeyMustBeAtLeast32CharactersLongForHs256
+          CORS_ALLOWED_ORIGINS: http://localhost:3000
+        run: |
+          docker compose -f docker-compose.dev.yml config -q
+          docker compose -f docker-compose.yml config -q
+          test ! -d database/migrations
+          ls ../college-erp-backend/src/main/resources/db/migration/V*.sql

@@ -1,0 +1,39 @@
+ALTER TABLE course_exams
+    ADD COLUMN IF NOT EXISTS result_status VARCHAR(30) NOT NULL DEFAULT 'DRAFT',
+    ADD COLUMN IF NOT EXISTS is_locked BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS is_non_graded BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS submitted_by VARCHAR(100),
+    ADD COLUMN IF NOT EXISTS submitted_at TIMESTAMPTZ,
+    ADD COLUMN IF NOT EXISTS moderated_by VARCHAR(100),
+    ADD COLUMN IF NOT EXISTS moderated_at TIMESTAMPTZ,
+    ADD COLUMN IF NOT EXISTS approved_by VARCHAR(100),
+    ADD COLUMN IF NOT EXISTS approved_at TIMESTAMPTZ,
+    ADD COLUMN IF NOT EXISTS published_by VARCHAR(100),
+    ADD COLUMN IF NOT EXISTS published_at TIMESTAMPTZ;
+
+CREATE TABLE IF NOT EXISTS grading_rules (
+    id BIGSERIAL PRIMARY KEY,
+    public_id UUID NOT NULL DEFAULT gen_random_uuid() UNIQUE,
+    tenant_id VARCHAR(50) DEFAULT 'default',
+    college_id BIGINT NOT NULL REFERENCES colleges(id) ON DELETE CASCADE,
+    min_percentage NUMERIC(5, 2) NOT NULL,
+    grade_letter VARCHAR(10) NOT NULL,
+    grade_point INT NOT NULL,
+    is_passing BOOLEAN NOT NULL DEFAULT TRUE,
+    description VARCHAR(100),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_by VARCHAR(100) DEFAULT 'system',
+    updated_by VARCHAR(100) DEFAULT 'system',
+    is_deleted BOOLEAN NOT NULL DEFAULT FALSE
+);
+
+CREATE INDEX IF NOT EXISTS idx_grading_rules_college ON grading_rules(college_id);
+
+ALTER TABLE colleges
+    ADD COLUMN IF NOT EXISTS attendance_threshold INT NOT NULL DEFAULT 75,
+    ADD COLUMN IF NOT EXISTS grading_scale VARCHAR(40) NOT NULL DEFAULT '10_POINT_UGC',
+    ADD COLUMN IF NOT EXISTS allow_late_submission BOOLEAN NOT NULL DEFAULT TRUE,
+    ADD COLUMN IF NOT EXISTS late_submission_penalty_percent INT NOT NULL DEFAULT 10,
+    ADD COLUMN IF NOT EXISTS enable_online_exam_proctoring BOOLEAN NOT NULL DEFAULT TRUE,
+    ADD COLUMN IF NOT EXISTS active_academic_session VARCHAR(50) DEFAULT '2026-2027';
