@@ -253,7 +253,7 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
   }, [searchQuery, activeRole, user?.collegeId]);
 
   const switchableRoles = getSwitchableRoles(user);
-  const roleBadge = ROLE_BADGES[activeRole] || { label: 'User', color: 'bg-slate-100 text-slate-700', icon: '👤' };
+  const roleBadge = ROLE_BADGES[activeRole] || { label: 'User' };
 
   const unreadNotices = notices.filter((n) => !readNoticeIds.includes(String(n.publicId || n.id)));
 
@@ -305,7 +305,7 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
   return (
     <header
       ref={containerRef}
-      className="min-h-[68px] bg-white border-b border-slate-200 px-3 sm:px-5 lg:px-7 flex items-center justify-between gap-2 sticky top-0 z-30"
+      className="erp-topbar min-h-[68px] bg-white border-b border-slate-200 px-3 sm:px-5 lg:px-7 flex items-center justify-between gap-2 sticky top-0 z-30"
     >
       {/* Left: Mobile Toggle & College Scoped Badge */}
       <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
@@ -319,15 +319,13 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
         </button>
 
         <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-          <div className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-[#d7e4f8] flex items-center justify-center text-[#172d4e] font-black text-sm">
-            <GraduationCap className="h-4 w-4" aria-hidden="true" />
-          </div>
+          <span className="erp-wordmark shrink-0" aria-label="CodeX">CX</span>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
               <span className="font-bold text-slate-900 text-xs sm:text-sm tracking-tight truncate max-w-[35vw] sm:max-w-none">
                 {collegeName}
               </span>
-              <span className="hidden sm:inline-flex text-[10px] font-mono px-1.5 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-100 font-semibold">
+              <span className="erp-campus-code hidden sm:inline-flex text-[10px] font-mono px-1.5 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-100 font-semibold">
                 {collegeCode}
               </span>
               {accessibleColleges.length > 1 && (user?.roles || []).some((role) =>
@@ -449,9 +447,8 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
                 setShowNotifMenu(false);
                 setShowUserMenu(false);
               }}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all ${roleBadge.color}`}
+              className="erp-role-switcher flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all"
             >
-              <span>{roleBadge.icon}</span>
               <span className="hidden sm:inline">{roleBadge.label}</span>
               <ChevronDown className="w-3.5 h-3.5 opacity-70" />
             </button>
@@ -463,7 +460,6 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
                 </div>
                 <div className="space-y-1 mt-1">
                   {switchableRoles.map((role) => {
-                    const badge = ROLE_BADGES[role];
                     const isCurrent = activeRole === role;
                     return (
                       <button
@@ -476,7 +472,6 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
                         }`}
                       >
                         <div className="flex items-center gap-2">
-                          <span>{badge.icon}</span>
                           <span>{ROLE_LABELS[role]?.split('(')[0].trim() || role}</span>
                         </div>
                         {isCurrent && <CheckCircle2 className="w-3.5 h-3.5 text-sky-600" />}
@@ -546,7 +541,7 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-semibold text-[11px] truncate">{notice.title}</span>
-                          <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-white/80 border border-slate-200 text-slate-600 shrink-0">
+                          <span className="erp-notice-category text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-white/80 border border-slate-200 text-slate-600 shrink-0">
                             {notice.category}
                           </span>
                         </div>

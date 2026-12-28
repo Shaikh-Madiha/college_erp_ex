@@ -74,7 +74,7 @@ export default function DashboardRootLayout({
 
   if (!authorized) {
     return (
-      <div className="min-h-screen bg-slate-900 flex items-center justify-center">
+      <div className="erp-loading-screen min-h-screen bg-slate-900 flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <div className="w-8 h-8 border-3 border-sky-500/20 border-t-sky-500 rounded-full animate-spin"></div>
           <span className="text-xs text-slate-400 font-mono">Verifying authorization...</span>

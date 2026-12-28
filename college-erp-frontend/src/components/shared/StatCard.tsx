@@ -37,7 +37,7 @@ export default function StatCard({
   return (
     <div
       onClick={onClick}
-      className={`bg-white p-5 rounded-[14px] border border-slate-200 shadow-[0_1px_2px_rgba(20,35,60,0.03)] transition-all ${
+      className={`erp-stat-card bg-white p-5 rounded-[14px] border border-slate-200 shadow-[0_1px_2px_rgba(20,35,60,0.03)] transition-all ${
         onClick ? 'cursor-pointer hover:border-slate-300 hover:shadow-sm focus-within:ring-2 focus-within:ring-blue-100' : ''
       }`}
       role={onClick ? 'button' : undefined}

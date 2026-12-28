@@ -1611,3 +1611,970 @@ html[data-theme] main.auth-modern.auth-editorial .auth-register-content > .auth-
     font-size: 44px;
   }
 }
+
+html[data-theme] .erp-app-shell {
+  --erp-ui-bg: #FFFFFF;
+  --erp-ui-ink: #111111;
+  --erp-ui-muted: #707072;
+  --erp-ui-field: #F5F5F5;
+  --erp-ui-border: #8D8D8F;
+  --erp-ui-error: #D30005;
+  min-width: 0;
+  overflow-x: hidden;
+  background: var(--erp-ui-bg) !important;
+  color: var(--erp-ui-ink) !important;
+  font-family: Inter, Arial, sans-serif !important;
+  font-size: 16px;
+}
+
+html[data-theme="dark"] .erp-app-shell {
+  --erp-ui-bg: #111111;
+  --erp-ui-ink: #FFFFFF;
+  --erp-ui-muted: #707072;
+  --erp-ui-field: #F5F5F5;
+  --erp-ui-border: #707072;
+}
+
+html[data-theme] .erp-app-shell *,
+html[data-theme] .erp-app-shell *::before,
+html[data-theme] .erp-app-shell *::after {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-theme] .erp-app-shell [class*="rounded-"] {
+  border-radius: 0 !important;
+}
+
+html[data-theme] .erp-app-shell [class*="bg-gradient"] {
+  background-image: none !important;
+  background-color: transparent !important;
+}
+
+html[data-theme] .erp-app-shell :is(
+  [class*="bg-sky-"],
+  [class*="bg-blue-"],
+  [class*="bg-indigo-"],
+  [class*="bg-purple-"],
+  [class*="bg-cyan-"],
+  [class*="bg-teal-"],
+  [class*="bg-emerald-"],
+  [class*="bg-green-"],
+  [class*="bg-amber-"],
+  [class*="bg-yellow-"],
+  [class*="bg-orange-"],
+  [class*="bg-rose-"],
+  [class*="bg-red-"]
+) {
+  background-color: #F5F5F5 !important;
+}
+
+html[data-theme="light"] .erp-app-shell :is(
+  [class*="bg-slate-950"],
+  [class*="bg-slate-900"],
+  [class*="bg-slate-800"],
+  [class*="bg-gray-900"]
+) {
+  background-color: #F5F5F5 !important;
+}
+
+html[data-theme="dark"] .erp-app-shell :is(
+  [class*="bg-white"],
+  [class*="bg-slate-50"],
+  [class*="bg-slate-100"],
+  [class*="bg-gray-50"],
+  [class*="bg-gray-100"]
+) {
+  background-color: #111111 !important;
+}
+
+html[data-theme="dark"] .erp-app-shell :is(
+  [class*="bg-slate-950"],
+  [class*="bg-slate-900"],
+  [class*="bg-slate-800"],
+  [class*="bg-gray-900"]
+) {
+  background-color: #111111 !important;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace [class*="bg-[#"] {
+  background-color: #F5F5F5 !important;
+  background-image: none !important;
+}
+
+html[data-theme="light"] .erp-app-shell :is(
+  [class*="text-sky-"],
+  [class*="text-blue-"],
+  [class*="text-indigo-"],
+  [class*="text-purple-"],
+  [class*="text-cyan-"],
+  [class*="text-teal-"],
+  [class*="text-emerald-"],
+  [class*="text-green-"],
+  [class*="text-amber-"],
+  [class*="text-yellow-"],
+  [class*="text-orange-"],
+  [class*="text-slate-"],
+  [class*="text-gray-"]
+) {
+  color: #111111 !important;
+}
+
+html[data-theme="dark"] .erp-app-shell :is(
+  [class*="text-sky-"],
+  [class*="text-blue-"],
+  [class*="text-indigo-"],
+  [class*="text-purple-"],
+  [class*="text-cyan-"],
+  [class*="text-teal-"],
+  [class*="text-emerald-"],
+  [class*="text-green-"],
+  [class*="text-amber-"],
+  [class*="text-yellow-"],
+  [class*="text-orange-"],
+  [class*="text-slate-"],
+  [class*="text-gray-"]
+) {
+  color: #FFFFFF !important;
+}
+
+html[data-theme] .erp-app-shell :is(
+  [class*="text-slate-400"],
+  [class*="text-slate-500"],
+  [class*="text-gray-400"],
+  [class*="text-gray-500"]
+) {
+  color: #707072 !important;
+}
+
+html[data-theme] .erp-app-shell :is(
+  [class*="text-red-"],
+  [class*="text-rose-"]
+) {
+  color: #D30005 !important;
+}
+
+html[data-theme] .erp-app-shell :is(
+  [class*="border-sky-"],
+  [class*="border-blue-"],
+  [class*="border-indigo-"],
+  [class*="border-purple-"],
+  [class*="border-cyan-"],
+  [class*="border-teal-"],
+  [class*="border-emerald-"],
+  [class*="border-green-"],
+  [class*="border-amber-"],
+  [class*="border-yellow-"],
+  [class*="border-orange-"],
+  [class*="border-rose-"],
+  [class*="border-red-"],
+  [class*="border-slate-"],
+  [class*="border-gray-"]
+) {
+  border-color: #8D8D8F !important;
+}
+
+html[data-theme="light"] .erp-app-shell .erp-workspace [class*="text-[#"] {
+  color: #111111 !important;
+}
+
+html[data-theme="dark"] .erp-app-shell .erp-workspace [class*="text-[#"] {
+  color: #FFFFFF !important;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace [class*="border-[#"] {
+  border-color: #8D8D8F !important;
+}
+
+html[data-theme] .erp-app-shell [class~="text-xs"],
+html[data-theme] .erp-app-shell [class~="text-sm"],
+html[data-theme] .erp-app-shell [class*="text-[9px]"],
+html[data-theme] .erp-app-shell [class*="text-[10px]"],
+html[data-theme] .erp-app-shell [class*="text-[11px]"] {
+  font-size: 16px !important;
+  line-height: 1.45;
+}
+
+html[data-theme="light"] .erp-app-shell [class~="text-white"] {
+  color: #111111 !important;
+}
+
+html[data-theme="dark"] .erp-app-shell [class~="text-black"],
+html[data-theme="dark"] .erp-app-shell [class~="text-slate-900"],
+html[data-theme="dark"] .erp-app-shell [class~="text-slate-800"] {
+  color: #FFFFFF !important;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace {
+  min-width: 0;
+  background: var(--erp-ui-bg) !important;
+  color: var(--erp-ui-ink) !important;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace h1 {
+  margin-bottom: 16px;
+  color: var(--erp-ui-ink) !important;
+  font-family: Anton, Impact, sans-serif !important;
+  font-size: clamp(44px, 5vw, 64px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace h2 {
+  color: var(--erp-ui-ink) !important;
+  font-family: Anton, Impact, sans-serif !important;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace h3 {
+  color: var(--erp-ui-ink) !important;
+  font-family: Inter, Arial, sans-serif !important;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace p {
+  color: inherit;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace svg[aria-hidden="true"] {
+  display: none !important;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace :is(a, button) svg[aria-hidden="true"] {
+  display: inline-block !important;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace :is(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--erp-ui-ink) !important;
+  outline-offset: 3px !important;
+  box-shadow: none !important;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace a {
+  color: inherit;
+  text-underline-offset: 3px;
+  transition: color 150ms ease;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a) {
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace button {
+  font-family: Inter, Arial, sans-serif;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace :is(
+  button,
+  a
+)[class*="bg-sky-600"],
+html[data-theme] .erp-app-shell .erp-workspace :is(
+  button,
+  a
+)[class*="bg-blue-600"],
+html[data-theme] .erp-app-shell .erp-workspace :is(
+  button,
+  a
+)[class*="bg-indigo-600"],
+html[data-theme] .erp-app-shell .erp-workspace :is(
+  button,
+  a
+)[class*="bg-purple-600"],
+html[data-theme] .erp-app-shell .erp-workspace :is(
+  button,
+  a
+)[class*="bg-emerald-600"],
+html[data-theme] .erp-app-shell .erp-workspace :is(
+  button,
+  a
+)[class*="bg-green-600"],
+html[data-theme] .erp-app-shell .erp-workspace :is(
+  button,
+  a
+)[class*="bg-red-600"],
+html[data-theme] .erp-app-shell .erp-workspace :is(
+  button,
+  a
+)[class*="bg-rose-600"],
+html[data-theme] .erp-app-shell .erp-workspace :is(
+  button,
+  a
+)[class*="bg-slate-900"],
+html[data-theme] .erp-app-shell .erp-workspace :is(
+  button,
+  a
+)[class*="bg-gradient-to-"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  border: 1px solid #111111 !important;
+  border-radius: 30px !important;
+  padding: 0 24px;
+  background: #111111 !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  font-size: 16px !important;
+  font-weight: 600;
+  box-shadow: none !important;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-sky-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-blue-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-indigo-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-purple-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-cyan-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-teal-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-emerald-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-green-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-amber-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-yellow-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-orange-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-rose-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-red-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-slate-900"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-[#"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  border: 1px solid #111111 !important;
+  border-radius: 30px !important;
+  padding: 0 24px;
+  background-image: none !important;
+  font-size: 16px !important;
+  font-weight: 600;
+  box-shadow: none !important;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-sky-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-blue-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-indigo-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-purple-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-cyan-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-teal-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-emerald-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-green-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-amber-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-yellow-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-orange-"],
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-rose-"] {
+  border-color: #111111 !important;
+  background: #111111 !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-[#"] {
+  border-color: #111111 !important;
+  background: #111111 !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace :is(button, a)[class*="bg-red-"] {
+  border-color: #D30005 !important;
+  background: #D30005 !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace :is(
+  button,
+  a
+)[class*="bg-sky-600"]:hover,
+html[data-theme] .erp-app-shell .erp-workspace :is(
+  button,
+  a
+)[class*="bg-blue-600"]:hover,
+html[data-theme] .erp-app-shell .erp-workspace :is(
+  button,
+  a
+)[class*="bg-indigo-600"]:hover,
+html[data-theme] .erp-app-shell .erp-workspace :is(
+  button,
+  a
+)[class*="bg-gradient-to-"]:hover {
+  background: #111111 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,
+  textarea
+) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 56px;
+  border: 1px solid #8D8D8F !important;
+  border-radius: 8px !important;
+  padding: 0 16px;
+  background-color: #F5F5F5 !important;
+  color: #111111 !important;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 16px !important;
+  line-height: 1.45;
+  box-shadow: none !important;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace textarea {
+  min-height: 112px;
+  padding: 16px;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace :is(input, textarea)::placeholder {
+  color: #707072 !important;
+  opacity: 1;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,
+  textarea
+):focus {
+  border-color: #111111 !important;
+  background-color: #FFFFFF !important;
+  outline: 2px solid #111111 !important;
+  outline-offset: 2px !important;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace input[type="checkbox"],
+html[data-theme] .erp-app-shell .erp-workspace input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #111111;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace [aria-invalid="true"] {
+  border-color: #D30005 !important;
+}
+
+html[data-theme] .erp-app-shell .erp-workspace [role="alert"],
+html[data-theme] .erp-app-shell .erp-workspace [class*="text-red-"],
+html[data-theme] .erp-app-shell .erp-workspace [class*="text-rose-"] {
+  color: #D30005 !important;
+}
+
+html[data-theme] .erp-sidebar {
+  width: 264px;
+  border-right: 1px solid #707072 !important;
+  background: #111111 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme] .erp-sidebar > div {
+  border-color: #707072 !important;
+}
+
+html[data-theme] .erp-sidebar .erp-brand-lockup {
+  min-height: 48px;
+}
+
+html[data-theme] .erp-app-shell .erp-wordmark {
+  color: #FFFFFF;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.08em;
+  line-height: 1;
+}
+
+html[data-theme] .erp-sidebar .erp-wordmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  border-bottom: 1px solid #FFFFFF;
+}
+
+html[data-theme] .erp-sidebar :is([class*="text-slate-"], [class*="text-[#a9c5ee]"]) {
+  color: #707072 !important;
+}
+
+html[data-theme] .erp-sidebar .erp-nav-link {
+  min-height: 48px;
+  border: 0 !important;
+  border-left: 2px solid transparent !important;
+  padding: 8px 12px !important;
+  background: transparent !important;
+  color: #707072 !important;
+  font-size: 16px !important;
+  text-decoration: none;
+}
+
+html[data-theme] .erp-sidebar .erp-nav-link:hover {
+  background: #111111 !important;
+  color: #FFFFFF !important;
+  text-decoration: underline;
+}
+
+html[data-theme] .erp-sidebar .erp-nav-link[aria-current="page"] {
+  border-left-color: #FFFFFF !important;
+  background: #111111 !important;
+  color: #FFFFFF !important;
+  font-weight: 600;
+}
+
+html[data-theme] .erp-sidebar .erp-nav-icon,
+html[data-theme] .erp-sidebar .erp-sidebar-chevron {
+  display: none;
+}
+
+html[data-theme] .erp-sidebar .erp-nav-link > div {
+  gap: 0 !important;
+}
+
+html[data-theme] .erp-sidebar button {
+  min-height: 48px;
+  border-radius: 30px !important;
+  background: transparent !important;
+  color: #FFFFFF !important;
+  font-size: 16px !important;
+}
+
+html[data-theme] .erp-sidebar button svg {
+  display: none;
+}
+
+html[data-theme] .erp-sidebar button:hover {
+  background: #111111 !important;
+}
+
+html[data-theme] .erp-sidebar [class*="bg-[#1b2b43]"],
+html[data-theme] .erp-sidebar [class*="bg-[#101d30]"] {
+  background: #111111 !important;
+}
+
+html[data-theme] .erp-sidebar [class*="text-white"] {
+  color: #FFFFFF !important;
+}
+
+html[data-theme] .erp-app-shell .erp-topbar {
+  min-height: 72px;
+  border-bottom: 1px solid #8D8D8F !important;
+  background: var(--erp-ui-bg) !important;
+  color: var(--erp-ui-ink) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme] .erp-topbar .erp-wordmark {
+  color: var(--erp-ui-ink);
+}
+
+html[data-theme] .erp-topbar .erp-campus-code,
+html[data-theme] .erp-topbar .erp-role-switcher {
+  border: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: var(--erp-ui-ink) !important;
+}
+
+html[data-theme] .erp-topbar .theme-toggle {
+  width: auto;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #8D8D8F !important;
+  border-radius: 30px !important;
+  background: transparent !important;
+  color: var(--erp-ui-ink) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme] .erp-topbar .theme-toggle:hover {
+  background: #F5F5F5 !important;
+}
+
+html[data-theme="dark"] .erp-topbar .theme-toggle:hover {
+  background: #111111 !important;
+}
+
+html[data-theme] .erp-topbar [class*="rounded-2xl"],
+html[data-theme] .erp-topbar [class*="rounded-xl"] {
+  border-radius: 0 !important;
+}
+
+html[data-theme] .erp-topbar [class*="shadow-"] {
+  box-shadow: none !important;
+}
+
+html[data-theme] .erp-app-shell .erp-topbar [class*="bg-white"],
+html[data-theme] .erp-app-shell .erp-topbar [class*="bg-slate-50"] {
+  background-color: var(--erp-ui-bg) !important;
+}
+
+html[data-theme] .erp-app-shell .erp-topbar [class*="border-slate-"] {
+  border-color: var(--erp-ui-border) !important;
+}
+
+html[data-theme] .erp-app-shell .erp-stat-card {
+  border: 0 !important;
+  border-bottom: 1px solid #8D8D8F !important;
+  border-radius: 0 !important;
+  padding: 24px 0 !important;
+  background: transparent !important;
+}
+
+html[data-theme] .erp-stat-card > div:first-child > div {
+  display: none !important;
+}
+
+html[data-theme] .erp-stat-card > div:first-child > span {
+  color: #707072 !important;
+  font-size: 16px !important;
+}
+
+html[data-theme] .erp-stat-card [class*="rounded-full"] {
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: #111111 !important;
+}
+
+html[data-theme] .erp-app-shell .erp-data-table {
+  overflow: hidden;
+  border: 0 !important;
+  border-top: 1px solid #8D8D8F !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+html[data-theme] .erp-app-shell .erp-data-table > div:first-child {
+  border-bottom: 1px solid #8D8D8F !important;
+  background: transparent !important;
+}
+
+html[data-theme] .erp-app-shell .erp-data-table .overflow-x-auto {
+  overflow-x: hidden !important;
+}
+
+html[data-theme] .erp-app-shell .erp-data-table table {
+  width: 100%;
+  min-width: 100% !important;
+  table-layout: fixed;
+  color: var(--erp-ui-ink) !important;
+}
+
+html[data-theme] .erp-app-shell .erp-data-table :is(th, td) {
+  overflow-wrap: anywhere;
+  border-color: #8D8D8F !important;
+  padding: 16px 12px !important;
+  color: var(--erp-ui-ink) !important;
+  font-size: 16px !important;
+}
+
+html[data-theme] .erp-app-shell .erp-data-table th {
+  background: transparent !important;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+html[data-theme] .erp-app-shell .erp-data-table tbody tr:hover {
+  background: #F5F5F5 !important;
+}
+
+html[data-theme] .erp-app-shell .erp-data-table tbody tr:nth-child(even) {
+  background: transparent !important;
+}
+
+html[data-theme] .erp-app-shell .erp-data-table button {
+  min-height: 44px;
+  border: 0 !important;
+  padding: 8px !important;
+  background: transparent !important;
+  color: var(--erp-ui-ink) !important;
+}
+
+html[data-theme] .erp-app-shell [role="dialog"] {
+  border: 1px solid #8D8D8F !important;
+  border-radius: 0 !important;
+  background: var(--erp-ui-bg) !important;
+  color: var(--erp-ui-ink) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme] .erp-app-shell [role="dialog"] [class*="bg-white"],
+html[data-theme] .erp-app-shell [role="dialog"] [class*="bg-slate-50"] {
+  background: var(--erp-ui-bg) !important;
+}
+
+html[data-theme] .erp-app-shell :not(button):not(a)[class*="rounded-full"][class*="px-"] {
+  border-radius: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  border-color: transparent !important;
+  background: transparent !important;
+}
+
+html[data-theme] .erp-app-shell .erp-live-toast {
+  border: 1px solid #111111 !important;
+  border-radius: 0 !important;
+  background: #111111 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme] .erp-app-shell .erp-live-toast * {
+  color: #FFFFFF !important;
+}
+
+html[data-theme] .erp-loading-screen {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF !important;
+  color: #111111 !important;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 16px;
+}
+
+html[data-theme] .erp-loading-screen [class*="border-t-"] {
+  border-top-color: #111111 !important;
+}
+
+html[data-theme] .erp-loading-screen [class*="border-"] {
+  border-color: #8D8D8F !important;
+}
+
+html[data-theme] .auth-secondary {
+  min-height: 100vh;
+  padding: 88px 24px 48px !important;
+  background: #FFFFFF !important;
+  color: #111111 !important;
+  font-family: Inter, Arial, sans-serif !important;
+  font-size: 16px;
+}
+
+html[data-theme] .auth-secondary > .w-full {
+  max-width: 640px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: #111111 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme] .auth-secondary h1 {
+  color: #111111 !important;
+  font-family: Anton, Impact, sans-serif !important;
+  font-size: clamp(44px, 6vw, 64px) !important;
+  font-weight: 400 !important;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+html[data-theme] .auth-secondary :is([class~="text-xs"], [class~="text-sm"], [class*="text-[10px]"], [class*="text-[11px]"]) {
+  font-size: 16px !important;
+}
+
+html[data-theme] .auth-secondary :is(input, select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 56px;
+  border: 1px solid #8D8D8F !important;
+  border-radius: 8px !important;
+  padding: 0 16px !important;
+  background: #F5F5F5 !important;
+  color: #111111 !important;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 16px !important;
+  box-shadow: none !important;
+}
+
+html[data-theme] .auth-secondary :is(input, select, textarea):focus-visible {
+  outline: 2px solid #111111 !important;
+  outline-offset: 2px;
+}
+
+html[data-theme] .auth-secondary button[type="submit"] {
+  min-height: 56px;
+  border: 1px solid #111111 !important;
+  border-radius: 30px !important;
+  background: #111111 !important;
+  color: #FFFFFF !important;
+  font-size: 16px !important;
+  box-shadow: none !important;
+  transition: background-color 150ms ease;
+}
+
+html[data-theme] .auth-secondary button[type="submit"]:hover:not(:disabled) {
+  background: #111111 !important;
+}
+
+html[data-theme] .auth-secondary [class*="bg-red-"],
+html[data-theme] .auth-secondary [class*="bg-rose-"],
+html[data-theme] .auth-secondary [class*="bg-emerald-"] {
+  border-color: #8D8D8F !important;
+  background: #F5F5F5 !important;
+  color: #111111 !important;
+}
+
+html[data-theme] .auth-secondary [class*="text-red-"],
+html[data-theme] .auth-secondary [class*="text-rose-"],
+html[data-theme] .auth-secondary [role="alert"] {
+  color: #D30005 !important;
+}
+
+html[data-theme] .auth-secondary [class*="text-emerald-"],
+html[data-theme] .auth-secondary [class*="text-sky-"],
+html[data-theme] .auth-secondary [class*="text-indigo-"],
+html[data-theme] .auth-secondary [class*="text-slate-"] {
+  color: #111111 !important;
+}
+
+html[data-theme] .auth-secondary svg {
+  display: none;
+}
+
+html[data-theme] .auth-theme .theme-toggle {
+  min-height: 44px;
+  border: 1px solid #8D8D8F !important;
+  border-radius: 30px !important;
+  background: #FFFFFF !important;
+  color: #111111 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+html[data-theme] .auth-theme .theme-toggle:focus-visible {
+  outline: 2px solid #111111 !important;
+  outline-offset: 3px;
+}
+
+html[data-theme] .auth-verify {
+  min-height: 100vh;
+  background: #FFFFFF !important;
+  color: #111111 !important;
+  font-family: Inter, Arial, sans-serif !important;
+  font-size: 16px;
+}
+
+html[data-theme] .auth-verify [class*="bg-gradient"] {
+  background-image: none !important;
+  background-color: #FFFFFF !important;
+}
+
+html[data-theme] .auth-verify [class*="shadow-"],
+html[data-theme] .auth-verify [class*="backdrop-blur"] {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-theme] .auth-verify [class*="rounded-"] {
+  border-radius: 0 !important;
+}
+
+html[data-theme] .auth-verify [class*="bg-white/"],
+html[data-theme] .auth-verify [class*="bg-slate-"],
+html[data-theme] .auth-verify [class*="bg-sky-"],
+html[data-theme] .auth-verify [class*="bg-indigo-"],
+html[data-theme] .auth-verify [class*="bg-emerald-"],
+html[data-theme] .auth-verify [class*="bg-rose-"] {
+  background: #FFFFFF !important;
+}
+
+html[data-theme] .auth-verify [class*="text-slate-"],
+html[data-theme] .auth-verify [class*="text-sky-"],
+html[data-theme] .auth-verify [class*="text-indigo-"],
+html[data-theme] .auth-verify [class*="text-emerald-"],
+html[data-theme] .auth-verify [class~="text-white"] {
+  color: #111111 !important;
+}
+
+html[data-theme] .auth-verify [class*="text-rose-"],
+html[data-theme] .auth-verify [class*="text-red-"] {
+  color: #D30005 !important;
+}
+
+html[data-theme] .auth-verify h1 {
+  color: #111111 !important;
+  font-family: Anton, Impact, sans-serif !important;
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+html[data-theme] .auth-verify [class*="text-xs"],
+html[data-theme] .auth-verify [class*="text-[10px]"],
+html[data-theme] .auth-verify [class*="text-[11px]"] {
+  font-size: 16px !important;
+}
+
+html[data-theme] .auth-verify [class*="bg-slate-900"],
+html[data-theme] .auth-verify [class*="bg-indigo-900"],
+html[data-theme] .auth-verify [class*="bg-sky-900"] {
+  color: #111111 !important;
+}
+
+html[data-theme] .auth-verify [class*="border-white"],
+html[data-theme] .auth-verify [class*="border-slate-"] {
+  border-color: #8D8D8F !important;
+}
+
+@media (max-width: 760px) {
+  html[data-theme] .erp-sidebar {
+    width: min(84vw, 320px);
+  }
+
+  html[data-theme] .erp-app-shell .erp-topbar {
+    min-width: 0;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  html[data-theme] .erp-app-shell .erp-workspace {
+    padding: 24px 16px !important;
+  }
+
+  html[data-theme] .erp-app-shell .erp-workspace h1 {
+    font-size: 44px;
+  }
+
+  html[data-theme] .erp-app-shell .erp-workspace h2 {
+    font-size: 20px;
+  }
+
+  html[data-theme] .erp-app-shell .erp-data-table :is(th, td) {
+    padding: 12px 8px !important;
+  }
+
+  html[data-theme] .erp-app-shell .erp-sidebar {
+    height: 100vh;
+  }
+
+  html[data-theme] .erp-app-shell .erp-topbar {
+    gap: 8px;
+  }
+
+  html[data-theme] .auth-secondary {
+    padding: 72px 20px 40px !important;
+  }
+
+  html[data-theme] .auth-secondary h1 {
+    font-size: 44px !important;
+  }
+}

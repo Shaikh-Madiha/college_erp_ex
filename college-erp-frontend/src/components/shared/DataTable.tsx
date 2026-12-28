@@ -54,7 +54,7 @@ export default function DataTable<T extends { id?: string | number }>({
   }, [filteredData, currentPage, pageSize]);
 
   return (
-    <div className="bg-white rounded-[14px] border border-slate-200 shadow-[0_1px_2px_rgba(20,35,60,0.03)] overflow-hidden flex flex-col">
+    <div className="erp-data-table bg-white rounded-[14px] border border-slate-200 shadow-[0_1px_2px_rgba(20,35,60,0.03)] overflow-hidden flex flex-col">
       {/* Search Header */}
       <div className="p-4 border-b border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-white">
         <div className="relative w-full sm:w-80">

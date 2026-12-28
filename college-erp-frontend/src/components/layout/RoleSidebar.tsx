@@ -37,7 +37,6 @@ import {
   ROLE_DEPARTMENT_ADMIN,
   ROLE_FACULTY,
   ROLE_STUDENT,
-  ROLE_BADGES
 } from '@/lib/auth';
 import { AuthUser } from '@/lib/types';
 import { logoutSession } from '@/lib/api';
@@ -132,7 +131,6 @@ export default function RoleSidebar({ onNavigate }: { onNavigate?: () => void })
 
   const items = NAV_ITEMS[activeRole] || NAV_ITEMS[ROLE_STUDENT];
   const hierarchy = HIERARCHY_TITLES[activeRole] || HIERARCHY_TITLES[ROLE_STUDENT];
-  const badge = ROLE_BADGES[activeRole] || { label: 'User', icon: '👤', color: '' };
   const switchableRoles = getSwitchableRoles(user);
 
   const handleRoleSwitch = (role: string) => {
@@ -149,15 +147,13 @@ export default function RoleSidebar({ onNavigate }: { onNavigate?: () => void })
   };
 
   return (
-    <aside className="w-[264px] bg-[#142238] text-slate-300 flex flex-col h-screen sticky top-0 border-r border-[#24334a] z-20 flex-shrink-0 select-none">
+    <aside className="erp-sidebar w-[264px] bg-[#142238] text-slate-300 flex flex-col h-screen sticky top-0 border-r border-[#24334a] z-20 flex-shrink-0 select-none">
       {/* Brand & Role Hierarchy Header */}
       <div className="p-5 border-b border-[#293950]">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#d7e4f8] flex items-center justify-center text-[#172d4e] font-black text-base">
-            <School className="h-5 w-5" aria-hidden="true" />
-          </div>
+        <div className="erp-brand-lockup flex items-center gap-3">
+          <span className="erp-wordmark" aria-label="CodeX">CX</span>
           <div>
-            <div className="text-sm font-bold text-white tracking-tight">College ERP</div>
+            <div className="text-sm font-bold text-white tracking-tight">CodeX College ERP</div>
             <div className="text-[10px] text-slate-400">Academic operations</div>
           </div>
         </div>
@@ -169,7 +165,6 @@ export default function RoleSidebar({ onNavigate }: { onNavigate?: () => void })
               {hierarchy.scope}
             </div>
             <div className="text-xs font-bold text-white flex items-center gap-1.5 mt-0.5">
-              <span>{badge.icon}</span>
               <span>{hierarchy.roleName}</span>
             </div>
             <div className="text-[11px] text-slate-500">{hierarchy.desc}</div>
@@ -180,7 +175,7 @@ export default function RoleSidebar({ onNavigate }: { onNavigate?: () => void })
       {/* Navigation Modules */}
       <div className="flex-1 overflow-y-auto p-3 space-y-1">
         <div className="px-3 py-2 text-[10px] uppercase font-bold text-slate-500 tracking-[0.12em]">
-          Operational Navigation
+          Menu
         </div>
         {items.map((item) => {
           const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -190,14 +185,15 @@ export default function RoleSidebar({ onNavigate }: { onNavigate?: () => void })
               key={item.href}
               href={item.href}
               onClick={onNavigate}
-              className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium transition-all ${
+              aria-current={isActive ? 'page' : undefined}
+              className={`erp-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium transition-all ${
                 isActive
                   ? 'bg-[#2b4264] text-white font-semibold border border-[#405a80]'
                   : 'text-slate-400 hover:text-slate-100 hover:bg-[#1b2b43]'
               }`}
             >
               <div className="flex items-center gap-2.5">
-                <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-slate-400'}`} />
+                <Icon aria-hidden="true" className={`erp-nav-icon w-4 h-4 ${isActive ? 'text-white' : 'text-slate-400'}`} />
                 <span>{item.label}</span>
               </div>
               {item.badge && (
@@ -218,7 +214,6 @@ export default function RoleSidebar({ onNavigate }: { onNavigate?: () => void })
             <div className="mt-1 space-y-1">
               {switchableRoles.map((role) => {
                 if (role === activeRole) return null;
-                const rBadge = ROLE_BADGES[role];
                 const rTitle = HIERARCHY_TITLES[role]?.roleName || role;
                 return (
                   <button
@@ -228,10 +223,9 @@ export default function RoleSidebar({ onNavigate }: { onNavigate?: () => void })
                     className="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-xs text-slate-400 hover:bg-slate-800/70 hover:text-slate-200 transition-colors"
                   >
                     <div className="flex items-center gap-2">
-                      <span>{rBadge.icon}</span>
                       <span>{rTitle}</span>
                     </div>
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
+                    <ChevronRight aria-hidden="true" className="erp-sidebar-chevron w-3.5 h-3.5 text-slate-600" />
                   </button>
                 );
               })}
@@ -263,6 +257,7 @@ export default function RoleSidebar({ onNavigate }: { onNavigate?: () => void })
             title="Sign Out"
           >
             <LogOut className="w-4 h-4" />
+            <span>Sign out</span>
           </button>
         </div>
       </div>
